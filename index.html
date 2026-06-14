@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Perfil Viral</title>
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background: #00ff88;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card {
+    margin-top: 20px;
+    padding: 20px;
+    background: #222;
+    border-radius: 10px;
+    display: inline-block;
+    width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔥 Criador de Perfil Viral</h1>
+
+    <input id="nome" placeholder="Seu nome"><br>
+    <input id="bio" placeholder="Sua bio"><br>
+
+    <button onclick="gerarPerfil()">Gerar Perfil</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function gerarPerfil() {
+    let nome = document.getElementById("nome").value;
+    let bio = document.getElementById("bio").value;
+
+    if(!nome || !bio){
+        alert("Preencha tudo!");
+        return;
+    }
+
+    let score = Math.floor(Math.random() * 100);
+
+    let dica = "";
+
+    if(score < 40){
+        dica = "Sua bio está fraca, tenta ser mais criativo 🔥";
+    } else if(score < 70){
+        dica = "Tá bom, mas pode melhorar pra viralizar 🚀";
+    } else {
+        dica = "Perfil forte! Alta chance de engajamento 💯";
+    }
+
+    document.getElementById("resultado").innerHTML = `
+        <div class="card">
+            <h2>@${nome}</h2>
+            <p>${bio}</p>
+            <h3>🔥 Viral Score: ${score}/100</h3>
+            <p>${dica}</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
